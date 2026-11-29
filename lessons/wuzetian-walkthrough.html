@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wu Zetian: Power Before the Title — A Visual Walkthrough</title>
+<style>
+  :root{
+    --bg:#fdf3f6; --panel:#fffafd; --ink:#33202b; --muted:#8a6d7c;
+    --gold:#c9962e; --gold-soft:#e9cf8f;
+    --purple:#7b3fa0; --purple-soft:#e3ccf2;
+    --pink:#d6336c; --pink-soft:#f7c9da;
+    --line:#ecd9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1218; --panel:#291a22; --ink:#f5e8ee; --muted:#c2a5b4;
+      --gold:#e0aa3e; --gold-soft:#8a6a2a;
+      --purple:#b07fd4; --purple-soft:#4a2c5e;
+      --pink:#f06a97; --pink-soft:#5e2c3f;
+      --line:#453040;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    line-height:1.55; padding:20px 14px 40px;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  header{text-align:center; margin-bottom:18px;}
+  header .kicker{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:8px;
+  }
+  h1{font-size:clamp(24px,5.5vw,38px); line-height:1.2; font-weight:normal;}
+  h1 em{color:var(--pink); font-style:italic;}
+  header p{color:var(--muted); font-size:clamp(14px,3.5vw,16px); margin-top:8px;}
+  .player{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative; height:250px; overflow:hidden;
+    background:linear-gradient(180deg, var(--purple-soft) 0%, var(--panel) 80%);
+    border-bottom:1px solid var(--line);
+  }
+  .scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+  .scene.active{opacity:1; pointer-events:auto;}
+  .year{
+    position:absolute; top:14px; left:18px;
+    font-size:clamp(26px,6vw,40px); color:var(--purple); font-style:italic;
+  }
+  .sun{
+    position:absolute; top:26px; right:34px; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft) 0%, var(--gold) 70%);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .ground{position:absolute; left:0; right:0; bottom:0; height:52px; background:var(--pink-soft); opacity:.6;}
+  /* palace gate */
+  .gate{position:absolute; bottom:52px; left:50%; transform:translateX(-50%); width:230px;}
+  .gate .roof{
+    width:0; height:0; margin:0 auto;
+    border-left:105px solid transparent; border-right:105px solid transparent;
+    border-bottom:34px solid var(--purple);
+  }
+  .gate .beam{height:10px; background:var(--gold); border-radius:3px; margin-top:4px;}
+  .gate .posts{display:flex; justify-content:space-between; padding:0 26px;}
+  .gate .posts i{display:block; width:12px; height:64px; background:var(--pink);}
+  /* steps */
+  .steps{position:absolute; bottom:52px; left:50%; transform:translateX(-50%); width:280px;}
+  .steps i{display:block; height:15px; background:var(--purple); opacity:.35; margin:0 auto 5px; border-radius:3px;}
+  .steps i:nth-child(1){width:70px; opacity:.95; background:var(--gold);}
+  .steps i:nth-child(2){width:130px; opacity:.7;}
+  .steps i:nth-child(3){width:190px; opacity:.5;}
+  .steps i:nth-child(4){width:250px;}
+  .figure{
+    position:absolute; bottom:52px; width:16px; height:52px; border-radius:8px 8px 0 0;
+    background:var(--pink);
+  }
+  .figure.small{height:34px; width:13px;}
+  .crown{position:absolute; font-size:44px; animation:bob 3s ease-in-out infinite;}
+  .crown.sm{font-size:26px;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* convent door */
+  .door{
+    position:absolute; bottom:52px; left:50%; transform:translateX(-50%);
+    width:92px; height:128px; background:var(--purple); opacity:.75;
+    border-radius:46px 46px 0 0; border:5px solid var(--gold);
+  }
+  .door.open{opacity:1; background:linear-gradient(180deg, var(--gold-soft), var(--pink-soft));}
+  .beads{position:absolute; bottom:120px; display:flex; gap:7px;}
+  .beads i{width:11px; height:11px; border-radius:50%; background:var(--gold); display:block; animation:bob 2.8s ease-in-out infinite;}
+  .beads i:nth-child(2){animation-delay:.3s;} .beads i:nth-child(3){animation-delay:.6s;}
+  .beads i:nth-child(4){animation-delay:.9s;} .beads i:nth-child(5){animation-delay:1.2s;}
+  /* scroll / edict */
+  .scroll{
+    position:absolute; width:120px; height:64px; background:var(--panel);
+    border:2px solid var(--gold); border-radius:6px; padding:10px;
+  }
+  .scroll i{display:block; height:5px; background:var(--muted); opacity:.55; border-radius:2px; margin-bottom:6px;}
+  .scroll i.goldline{background:var(--gold); opacity:1; width:60%;}
+  /* screen with crowns */
+  .screen{
+    position:absolute; bottom:52px; left:50%; transform:translateX(-50%);
+    width:250px; height:120px; background:var(--purple-soft); opacity:.85;
+    border:3px solid var(--purple); border-radius:8px 8px 0 0;
+  }
+  /* imperial seal */
+  .seal{position:absolute; bottom:86px; left:34%; text-align:center; animation:bob 3.4s ease-in-out infinite;}
+  .seal .knob{width:26px; height:18px; background:var(--gold); border-radius:8px 8px 0 0; margin:0 auto;}
+  .seal .body{width:58px; height:44px; background:var(--pink); border:3px solid var(--gold); border-radius:4px;}
+  /* wordless stele */
+  .stele{
+    position:absolute; bottom:52px; right:20%;
+    width:56px; height:104px; background:var(--panel);
+    border:3px solid var(--muted); border-radius:26px 26px 4px 4px;
+  }
+  /* ---------- caption ---------- */
+  .caption{padding:20px 22px 8px; min-height:158px;}
+  .caption .ch{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:6px;
+  }
+  .caption h2{font-size:clamp(19px,4.5vw,24px); font-weight:normal; margin-bottom:8px;}
+  .caption p{font-size:clamp(15px,3.8vw,17px); color:var(--ink);}
+  .caption p .fact{border-bottom:2px solid var(--gold);}
+  /* ---------- controls ---------- */
+  .progress{height:6px; background:var(--line); margin:14px 22px 0; border-radius:3px; overflow:hidden;}
+  .progress i{display:block; height:100%; width:0%; background:var(--gold); transition:width .3s linear;}
+  .controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:14px 22px 20px;
+  }
+  button{
+    font-family:Verdana,sans-serif; font-size:13px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:8px 16px;
+  }
+  button:hover{border-color:var(--gold);}
+  button.primary{background:var(--purple); border-color:var(--purple); color:#fff; min-width:96px;}
+  .speeds{margin-left:auto; display:flex; gap:6px;}
+  .speeds button.on{background:var(--purple); color:#fff; border-color:var(--purple);}
+  /* ---------- timeline ---------- */
+  .timeline{display:flex; justify-content:space-between; margin:20px 4px 4px; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:4%; right:4%; height:2px; background:var(--line);
+  }
+  .dot{
+    position:relative; z-index:1; text-align:center; width:16.6%;
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .dot i{
+    display:block; width:18px; height:18px; margin:0 auto 6px; border-radius:50%;
+    background:var(--panel); border:3px solid var(--line); transition:all .3s;
+  }
+  .dot.on i{background:var(--gold); border-color:var(--gold); transform:scale(1.25);}
+  .dot span{font-family:Verdana,sans-serif; font-size:10px; color:var(--muted); display:block;}
+  .dot.on span{color:var(--gold); font-weight:bold;}
+  /* ---------- sources ---------- */
+  .sources{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--muted);
+  }
+  .sources h3{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:10px;
+  }
+  .sources li{margin:0 0 8px 18px;}
+  .sources a{color:var(--purple); word-break:break-all;}
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px;
+    font-family:Verdana,sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokobubu · Visual Learning Trial 02</div>
+    <h1>Wu Zetian: <em>Power Before the Title</em></h1>
+    <p>China's only female emperor held real power for decades before the paperwork agreed. Six chapters on why the signature is the last thing you get.</p>
+  </header>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 : 624 -->
+      <div class="scene" data-scene="0">
+        <div class="year">624</div>
+        <div class="sun"></div>
+        <div class="gate">
+          <div class="roof"></div><div class="beam"></div>
+          <div class="posts"><i></i><i></i></div>
+        </div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 2 : Age fourteen -->
+      <div class="scene" data-scene="1">
+        <div class="year">Age 14</div>
+        <div class="crown sm" style="left:50%; margin-left:-13px; bottom:196px;">&#128081;</div>
+        <div class="steps"><i></i><i></i><i></i><i></i></div>
+        <div class="figure small" style="left:16%;"></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 3 : 649 -->
+      <div class="scene" data-scene="2">
+        <div class="year">649</div>
+        <div class="door"></div>
+        <div class="beads" style="left:18%;"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 4 : 655 -->
+      <div class="scene" data-scene="3">
+        <div class="year">655</div>
+        <div class="door open"></div>
+        <div class="crown" style="right:16%; bottom:150px;">&#128081;</div>
+        <div class="scroll" style="left:12%; bottom:110px;"><i></i><i></i><i class="goldline"></i><i></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 5 : 683-690 -->
+      <div class="scene" data-scene="4">
+        <div class="year">683&ndash;690</div>
+        <div class="screen"></div>
+        <div class="crown" style="left:50%; margin-left:-22px; bottom:186px;">&#128081;</div>
+        <div class="crown sm" style="left:26%; bottom:64px;">&#128081;</div>
+        <div class="crown sm" style="right:26%; bottom:64px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 6 : 690 -->
+      <div class="scene" data-scene="5">
+        <div class="year">690</div>
+        <div class="seal"><div class="knob"></div><div class="body"></div></div>
+        <div class="stele"></div>
+        <div class="ground"></div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <div class="ch" id="capCh"></div>
+      <h2 id="capTitle"></h2>
+      <p id="capText"></p>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous chapter">&#9664; Prev</button>
+      <button id="playBtn" class="primary">&#10073;&#10073; Pause</button>
+      <button id="nextBtn" aria-label="Next chapter">Next &#9654;</button>
+      <div class="speeds">
+        <button data-speed="1" class="on">1&times;</button>
+        <button data-speed="1.5">1.5&times;</button>
+        <button data-speed="2">2&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sources">
+    <h3>Sources — every fact on screen comes from these</h3>
+    <ul>
+      <li>Wikipedia, &ldquo;Wu Zetian&rdquo; — born 624 (17 February given), empress consort from 22 November 655, Zhou reign 16 October 690 &ndash; February 705, died 16 December 705 aged 81. <a href="https://en.wikipedia.org/wiki/Empress_Wu_of_Zhou">en.wikipedia.org/wiki/Empress_Wu_of_Zhou</a></li>
+      <li>World History Encyclopedia, &ldquo;Wu Zetian&rdquo; — life 624&ndash;705, concubine of Taizong, power behind Gaozong, empress dowager 683&ndash;690, buried alongside Gaozong. <a href="https://www.worldhistory.org/Wu_Zetian/">worldhistory.org/Wu_Zetian</a></li>
+    </ul>
+    <p style="margin-top:10px;">Story text adapted from Hokobubu&rsquo;s verified master article &ldquo;Wu Zetian — The Empress Who Ruled as Emperor.&rdquo; The year she entered the palace is disputed (637 or 638), so this page gives her age, not a year. Disputed details are not presented as settled fact.</p>
+  </div>
+
+  <footer>Hokobubu · The Eternal Crown — queens and great lives, told as stories.</footer>
+</div>
+
+<script>
+(function(){
+  var chapters = [
+    {
+      label: "Chapter 1 of 6 · A Well-Connected Family",
+      title: "Born to Serve the Throne — Quietly",
+      text: "Wu Zetian is born in <span class='fact'>624</span>, into a well-connected Tang family — the kind whose daughters are educated, presentable, and destined to be useful to the throne in the usual way: by marrying into it, or serving in it, quietly. Nobody in that world imagines a daughter on the throne itself. She will spend thirty years learning exactly how the machine works before she owns it."
+    },
+    {
+      label: "Chapter 2 of 6 · The Palace Ladder",
+      title: "Fourteen Years Old, Bottom Rung of Hundreds",
+      text: "At <span class='fact'>fourteen</span> she enters Emperor Taizong's palace as a <span class='fact'>cairen, a low-ranking concubine</span> — near the bottom of a ladder with hundreds of women on it. And there she stays: under Taizong she rises no further. By the palace's arithmetic, a concubine who is not rising is already finished. The arithmetic is about to be wrong."
+    },
+    {
+      label: "Chapter 3 of 6 · The Convent",
+      title: "Filed Away, Permanently",
+      text: "Taizong dies in <span class='fact'>649</span>. She has no children, so she is sent to a <span class='fact'>Buddhist convent</span> — the quiet ending the court gives women like her. It is not a punishment, exactly; it is a filing cabinet, where women who belonged to a dead emperor are stored out of circulation. The system has no further category for her. Her whole career begins with discovering that the system's categories are not her limits."
+    },
+    {
+      label: "Chapter 4 of 6 · The Return",
+      title: "People Called Her His Wife. The Paperwork Disagreed",
+      text: "Emperor Gaozong, Taizong's son, brings her back — and this time she does not return to the bottom rung. In <span class='fact'>655</span> she is made empress, formally installed on <span class='fact'>22 November</span>. As Gaozong's health fails — he suffers a <span class='fact'>stroke in 660</span> — more and more of the empire's business crosses her desk, until the administration of the empire is, in practice, substantially hers."
+    },
+    {
+      label: "Chapter 5 of 6 · The Half-Way House",
+      title: "Emperors on the Throne. Power Behind It",
+      text: "Gaozong dies in <span class='fact'>683</span>, and from <span class='fact'>683 to 690</span> she rules as empress dowager — through her sons <span class='fact'>Zhongzong and Ruizong</span>, and, when necessary, over them. Two emperors sit on the throne in succession; the decisions issue from their mother. A half-way house invites one question: why doesn't the person with the power take the title that matches it? She lets the question ripen for seven years."
+    },
+    {
+      label: "Chapter 6 of 6 · Emperor, In Her Own Name",
+      title: "The Signature Is the Last Thing You Get",
+      text: "On <span class='fact'>16 October 690</span> she founds her own dynasty, <span class='fact'>Zhou</span>, and takes the throne as emperor — in her own name. She widens the <span class='fact'>imperial examinations</span>, so officials owe their place to the throne that examined them, not to their fathers. She rules fifteen years, yields power in <span class='fact'>February 705</span>, and dies on <span class='fact'>16 December 705, aged eighty-one</span>. At her tomb at Qianling stands a stele with no words on it at all. First the machine, then the waiting — then the signature."
+    }
+  ];
+
+  var stage = document.getElementById('stage');
+  var scenes = stage.querySelectorAll('.scene');
+  var capCh = document.getElementById('capCh');
+  var capTitle = document.getElementById('capTitle');
+  var capText = document.getElementById('capText');
+  var bar = document.getElementById('bar');
+  var playBtn = document.getElementById('playBtn');
+  var timeline = document.getElementById('timeline');
+
+  var idx = 0, playing = true, speed = 1, timer = null, elapsed = 0;
+  var BASE = 11000; /* ms per chapter at 1x */
+
+  chapters.forEach(function(c, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to chapter ' + (i+1));
+    d.innerHTML = '<i></i><span>' + ['624','Age 14','649','655','683','690'][i] + '</span>';
+    d.addEventListener('click', function(){ goTo(i); restart(); });
+    timeline.appendChild(d);
+  });
+  var dots = timeline.querySelectorAll('.dot');
+
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    capCh.textContent = chapters[idx].label;
+    capTitle.textContent = chapters[idx].title;
+    capText.innerHTML = chapters[idx].text;
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(chapters.length - 1, i)); elapsed = 0; render(); }
+  function tick(){
+    elapsed += 250;
+    var total = BASE / speed;
+    bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+    if (elapsed >= total){
+      if (idx < chapters.length - 1){ goTo(idx + 1); }
+      else { pause(); bar.style.width = '100%'; }
+    }
+  }
+  function start(){ if (!timer){ timer = setInterval(tick, 250); } }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){ playing = true; playBtn.innerHTML = '&#10073;&#10073; Pause'; start(); }
+  function pause(){ playing = false; playBtn.innerHTML = '&#9654; Play'; stop(); }
+  function restart(){ if (playing){ stop(); start(); } }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ goTo(idx - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ goTo(idx + 1); restart(); });
+  document.querySelectorAll('.speeds button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.speeds button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); speed = parseFloat(b.getAttribute('data-speed'));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ goTo(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft'){ goTo(idx - 1); restart(); }
+    if (e.key === ' '){ e.preventDefault(); playing ? pause() : play(); }
+  });
+
+  render(); start();
+})();
+</script>
+</body>
+</html>

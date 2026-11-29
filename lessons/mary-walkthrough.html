@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mary, Queen of Scots: The Record in Her Own Hand — A Visual Walkthrough</title>
+<style>
+  :root{
+    --bg:#fdf3f6; --panel:#fffafd; --ink:#33202b; --muted:#8a6d7c;
+    --gold:#c9962e; --gold-soft:#e9cf8f;
+    --purple:#7b3fa0; --purple-soft:#e3ccf2;
+    --pink:#d6336c; --pink-soft:#f7c9da;
+    --sea:#2e7d8c; --sea-soft:#a8d3da;
+    --line:#ecd9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1218; --panel:#291a22; --ink:#f5e8ee; --muted:#c2a5b4;
+      --gold:#e0aa3e; --gold-soft:#8a6a2a;
+      --purple:#b07fd4; --purple-soft:#4a2c5e;
+      --pink:#f06a97; --pink-soft:#5e2c3f;
+      --sea:#57b7c7; --sea-soft:#2c5560;
+      --line:#453040;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    line-height:1.55; padding:20px 14px 40px;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  header{text-align:center; margin-bottom:18px;}
+  header .kicker{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:8px;
+  }
+  h1{font-size:clamp(24px,5.5vw,38px); line-height:1.2; font-weight:normal;}
+  h1 em{color:var(--pink); font-style:italic;}
+  header p{color:var(--muted); font-size:clamp(14px,3.5vw,16px); margin-top:8px;}
+  .player{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative; height:250px; overflow:hidden;
+    background:linear-gradient(180deg, var(--purple-soft) 0%, var(--panel) 80%);
+    border-bottom:1px solid var(--line);
+  }
+  .scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+  .scene.active{opacity:1; pointer-events:auto;}
+  .year{
+    position:absolute; top:14px; left:18px;
+    font-size:clamp(26px,6vw,40px); color:var(--purple); font-style:italic;
+  }
+  .ground{position:absolute; left:0; right:0; bottom:0; height:52px; background:var(--pink-soft); opacity:.6;}
+  .crown{position:absolute; font-size:44px; animation:bob 3s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* a cushion for a crown too big for its wearer */
+  .cushion{
+    position:absolute; width:90px; height:26px; background:var(--pink-soft);
+    border:2px solid var(--pink); border-radius:12px;
+  }
+  /* document / paper */
+  .paper{
+    position:absolute; width:130px; height:96px; background:var(--panel);
+    border:2px solid var(--gold); border-radius:6px; padding:12px;
+  }
+  .paper i{display:block; height:5px; background:var(--muted); opacity:.55; border-radius:2px; margin-bottom:7px;}
+  .paper i.struck{background:var(--pink); opacity:1; height:4px; transform:rotate(-2deg);}
+  .paper i.sig{width:55%; background:var(--purple); opacity:.9;}
+  /* the Tower (short variant, kept below the 45% line) */
+  .tower{
+    position:absolute; bottom:44px; left:50%; transform:translateX(-50%);
+    width:76px; height:78px; background:var(--purple); opacity:.8;
+  }
+  .tower::before{
+    content:''; position:absolute; top:-14px; left:-6px; right:-6px; height:14px;
+    background:var(--purple);
+    clip-path:polygon(0 100%,0 40%,12% 40%,12% 0,30% 0,30% 40%,45% 40%,45% 0,62% 0,62% 40%,78% 40%,78% 0,95% 0,95% 40%,100% 40%,100% 100%);
+  }
+  .tower .win{
+    position:absolute; top:22px; left:50%; transform:translateX(-50%);
+    width:16px; height:24px; background:var(--gold-soft); border:2px solid var(--gold);
+  }
+  .tower .win::after{
+    content:''; position:absolute; top:0; bottom:0; left:50%; width:2px; background:var(--gold);
+  }
+  /* quill */
+  .quill{
+    position:absolute; font-size:56px; color:var(--purple);
+    animation:write 3.6s ease-in-out infinite; transform-origin:bottom left;
+  }
+  @keyframes write{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg) translateX(6px)}}
+  /* ---------- caption ---------- */
+  .caption{padding:20px 22px 8px; min-height:158px;}
+  .caption .ch{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:6px;
+  }
+  .caption h2{font-size:clamp(19px,4.5vw,24px); font-weight:normal; margin-bottom:8px;}
+  .caption p{font-size:clamp(15px,3.8vw,17px); color:var(--ink);}
+  .caption p .fact{border-bottom:2px solid var(--gold);}
+  /* ---------- controls ---------- */
+  .progress{height:6px; background:var(--line); margin:14px 22px 0; border-radius:3px; overflow:hidden;}
+  .progress i{display:block; height:100%; width:0%; background:var(--gold); transition:width .3s linear;}
+  .controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:14px 22px 20px;
+  }
+  button{
+    font-family:Verdana,sans-serif; font-size:13px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:8px 16px;
+  }
+  button:hover{border-color:var(--gold);}
+  button.primary{background:var(--purple); border-color:var(--purple); color:#fff; min-width:96px;}
+  .speeds{margin-left:auto; display:flex; gap:6px;}
+  .speeds button.on{background:var(--purple); color:#fff; border-color:var(--purple);}
+  /* ---------- timeline ---------- */
+  .timeline{display:flex; justify-content:space-between; margin:20px 4px 4px; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:4%; right:4%; height:2px; background:var(--line);
+  }
+  .dot{
+    position:relative; z-index:1; text-align:center; width:16.6%;
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .dot i{
+    display:block; width:18px; height:18px; margin:0 auto 6px; border-radius:50%;
+    background:var(--panel); border:3px solid var(--line); transition:all .3s;
+  }
+  .dot.on i{background:var(--gold); border-color:var(--gold); transform:scale(1.25);}
+  .dot span{font-family:Verdana,sans-serif; font-size:10px; color:var(--muted); display:block;}
+  .dot.on span{color:var(--gold); font-weight:bold;}
+  /* ---------- sources ---------- */
+  .sources{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--muted);
+  }
+  .sources h3{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:10px;
+  }
+  .sources li{margin:0 0 8px 18px;}
+  .sources a{color:var(--purple); word-break:break-all;}
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px;
+    font-family:Verdana,sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokobubu · Visual Learning Trial 08</div>
+    <h1>Mary, Queen of Scots: <em>The Record in Her Own Hand</em></h1>
+    <p>Crowned at six days old, a prisoner for more than eighteen years — she lost the crown, the country and her life, but never her name. Six chapters on the one asset no one could confiscate.</p>
+  </header>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 : 1542 -->
+      <div class="scene" data-scene="0">
+        <div class="year">1542</div>
+        <div class="cushion" style="left:50%; margin-left:-45px; bottom:64px;"></div>
+        <div class="crown" style="left:50%; margin-left:-15px; bottom:94px; font-size:30px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 2 : 1558 -->
+      <div class="scene" data-scene="1">
+        <div class="year">1558</div>
+        <div class="crown" style="left:26%; bottom:74px; font-size:42px;">&#128081;</div>
+        <div class="crown" style="right:26%; bottom:74px; font-size:42px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 3 : 1567 -->
+      <div class="scene" data-scene="2">
+        <div class="year">1567</div>
+        <div class="paper" style="left:20%; bottom:34px;"><i></i><i class="struck"></i><i></i><i class="sig"></i></div>
+        <div class="crown" style="right:16%; bottom:68px; font-size:40px; transform:rotate(18deg);">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 4 : 1568 -->
+      <div class="scene" data-scene="3">
+        <div class="year">1568</div>
+        <div class="tower"><div class="win"></div></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 5 : 1568-87 -->
+      <div class="scene" data-scene="4">
+        <div class="year">1568&ndash;87</div>
+        <div class="paper" style="left:11%; bottom:36px; width:100px; height:72px;"><i></i><i></i></div>
+        <div class="paper" style="left:38%; bottom:26px; width:100px; height:72px;"><i></i><i class="sig"></i></div>
+        <div class="quill" style="right:15%; bottom:80px; font-size:44px;">&#10002;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 6 : 1587 -->
+      <div class="scene" data-scene="5">
+        <div class="year">1587</div>
+        <div class="paper" style="left:32%; bottom:36px;"><i></i><i></i><i></i><i class="sig"></i></div>
+        <div class="crown" style="right:14%; bottom:66px; font-size:38px; opacity:.9;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <div class="ch" id="capCh"></div>
+      <h2 id="capTitle"></h2>
+      <p id="capText"></p>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous chapter">&#9664; Prev</button>
+      <button id="playBtn" class="primary">&#10073;&#10073; Pause</button>
+      <button id="nextBtn" aria-label="Next chapter">Next &#9654;</button>
+      <div class="speeds">
+        <button data-speed="1" class="on">1&times;</button>
+        <button data-speed="1.5">1.5&times;</button>
+        <button data-speed="2">2&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sources">
+    <h3>Sources — every fact on screen comes from these</h3>
+    <ul>
+      <li>Encyclopaedia Britannica, &ldquo;Mary, Queen of Scots&rdquo; — born 8 December 1542, queen of Scotland 1542&ndash;67, queen consort of France 1559&ndash;60, executed 1587 at Fotheringhay. <a href="https://www.britannica.com/biography/Mary-queen-of-Scotland?ref=abelson.ie">britannica.com/biography/Mary-queen-of-Scotland</a></li>
+      <li>Wikipedia, &ldquo;Mary, Queen of Scots&rdquo; — coronation 9 September 1543, marriages 1558/1565/1567, abdication 24 July 1567, eighteen and a half years in captivity, died 8 February 1587. <a href="https://en.wikipedia.org/wiki/Mary%2C_Queen_of_Scots">en.wikipedia.org/wiki/Mary,_Queen_of_Scots</a></li>
+    </ul>
+    <p style="margin-top:10px;">Story text adapted from Hokobubu&rsquo;s verified master article &ldquo;Mary, Queen of Scots — The Queen Crowned at Six Days Old.&rdquo; Legends and disputed details are labelled as such in the master and are not presented as fact here.</p>
+  </div>
+
+  <footer>Hokobubu · The Eternal Crown — queens and great lives, told as stories.</footer>
+</div>
+
+<script>
+(function(){
+  var chapters = [
+    {
+      label: "Chapter 1 of 6 · Stirling",
+      title: "Crowned at Six Days Old",
+      text: "She is born on <span class='fact'>8 December 1542</span>. Her father, James V, dies on <span class='fact'>14 December</span>. Scotland has a queen who is not yet a week old, and a kingdom that will be governed in her name by other people for years. On <span class='fact'>9 September 1543</span> she is crowned at Stirling Castle — a ceremony she cannot remember, for a job she has not chosen. Her childhood will be French; her crown is Scottish; the two halves of her life are separated by the sea from the very beginning."
+    },
+    {
+      label: "Chapter 2 of 6 · Two Crowns",
+      title: "A Child Bride, a Child Widow",
+      text: "The marriage comes on <span class='fact'>24 April 1558</span>, when she is fifteen and Francis, heir to the French throne, becomes her husband. In <span class='fact'>1559</span> he becomes Francis II, and she is queen consort of France as well as queen of Scotland in her own right — two crowns, one girl. In <span class='fact'>December 1560</span> Francis dies; she is seventeen. In <span class='fact'>August 1561</span> she sails home to a Scotland she barely knows, to rule a country that changed its religion while she was away and does not entirely want her back."
+    },
+    {
+      label: "Chapter 3 of 6 · The Abdication",
+      title: "Uncrowned at Twenty-Four",
+      text: "Her second husband, Darnley, is <span class='fact'>murdered in February 1567</span>. In May she marries Bothwell, and the marriage pours suspicion over everything — over the murder, over her judgement, over her right to rule at all. Defeated and imprisoned, she is forced on <span class='fact'>24 July 1567</span> to <span class='fact'>abdicate</span> in favour of her infant son. Crowned at six days old; uncrowned at twenty-four, in favour of a baby who will grow up, as she did, as a pawn in other people's hands."
+    },
+    {
+      label: "Chapter 4 of 6 · The Flight",
+      title: "Protection, With a Lock on It",
+      text: "She escapes from Loch Leven, loses at Langside, and makes the worst decision of her life with the best intentions available to her: in <span class='fact'>May 1568</span> she flees to England, to her cousin Elizabeth, <span class='fact'>for protection</span>. Elizabeth locks her up. The protection is real, in its way — she is kept safe, kept fed, kept in rooms — for <span class='fact'>more than eighteen years</span>."
+    },
+    {
+      label: "Chapter 5 of 6 · The Captivity",
+      title: "Handwriting, Her Last Kingdom",
+      text: "More than eighteen years in other people's rooms, and she <span class='fact'>never stops writing letters</span> — to kings, to popes, to anyone who might remember she exists. A prisoner has no army, no treasury, no court. She has paper, if she is lucky, and time, which she has in obscene abundance. She uses both. Every letter is a small assertion that Mary Stuart still exists, still has a claim, still has a name — and names, unlike crowns, <span class='fact'>cannot be confiscated by a signature</span>. They can only be forgotten, and she is determined to make forgetting as difficult as possible."
+    },
+    {
+      label: "Chapter 6 of 6 · Fotheringhay",
+      title: "She Never Lost Her Name",
+      text: "It ends on <span class='fact'>8 February 1587</span>, at Fotheringhay Castle, where she is beheaded, aged <span class='fact'>forty-four</span>, found guilty of plotting against Elizabeth. Do the arithmetic of her life: queen consort of France for barely a year, ruling queen of Scotland for about six, her cousin's prisoner for more than eighteen. By the arithmetic of power, a failure with a famous name. By the arithmetic of memory — four hundred years later, people still argue about her as if she were alive. Paper outlives palaces. A record made in your own hand is the one asset no court can vote away from you."
+    }
+  ];
+
+  var stage = document.getElementById('stage');
+  var scenes = stage.querySelectorAll('.scene');
+  var capCh = document.getElementById('capCh');
+  var capTitle = document.getElementById('capTitle');
+  var capText = document.getElementById('capText');
+  var bar = document.getElementById('bar');
+  var playBtn = document.getElementById('playBtn');
+  var timeline = document.getElementById('timeline');
+
+  var idx = 0, playing = true, speed = 1, timer = null, elapsed = 0;
+  var BASE = 11000; /* ms per chapter at 1x */
+
+  chapters.forEach(function(c, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to chapter ' + (i+1));
+    d.innerHTML = '<i></i><span>' + ['1542','1558','1567','1568','1568–87','1587'][i] + '</span>';
+    d.addEventListener('click', function(){ goTo(i); restart(); });
+    timeline.appendChild(d);
+  });
+  var dots = timeline.querySelectorAll('.dot');
+
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    capCh.textContent = chapters[idx].label;
+    capTitle.textContent = chapters[idx].title;
+    capText.innerHTML = chapters[idx].text;
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(chapters.length - 1, i)); elapsed = 0; render(); }
+  function tick(){
+    elapsed += 250;
+    var total = BASE / speed;
+    bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+    if (elapsed >= total){
+      if (idx < chapters.length - 1){ goTo(idx + 1); }
+      else { pause(); bar.style.width = '100%'; }
+    }
+  }
+  function start(){ if (!timer){ timer = setInterval(tick, 250); } }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){ playing = true; playBtn.innerHTML = '&#10073;&#10073; Pause'; start(); }
+  function pause(){ playing = false; playBtn.innerHTML = '&#9654; Play'; stop(); }
+  function restart(){ if (playing){ stop(); start(); } }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ goTo(idx - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ goTo(idx + 1); restart(); });
+  document.querySelectorAll('.speeds button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.speeds button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); speed = parseFloat(b.getAttribute('data-speed'));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ goTo(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft'){ goTo(idx - 1); restart(); }
+    if (e.key === ' '){ e.preventDefault(); playing ? pause() : play(); }
+  });
+
+  render(); start();
+})();
+</script>
+</body>
+</html>

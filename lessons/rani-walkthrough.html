@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rani Lakshmibai: Paper First, Then the Sword — A Visual Walkthrough</title>
+<style>
+  :root{
+    --bg:#fdf3f6; --panel:#fffafd; --ink:#33202b; --muted:#8a6d7c;
+    --gold:#c9962e; --gold-soft:#e9cf8f;
+    --purple:#7b3fa0; --purple-soft:#e3ccf2;
+    --pink:#d6336c; --pink-soft:#f7c9da;
+    --sea:#2e7d8c; --sea-soft:#a8d3da;
+    --line:#ecd9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1218; --panel:#291a22; --ink:#f5e8ee; --muted:#c2a5b4;
+      --gold:#e0aa3e; --gold-soft:#8a6a2a;
+      --purple:#b07fd4; --purple-soft:#4a2c5e;
+      --pink:#f06a97; --pink-soft:#5e2c3f;
+      --sea:#57b7c7; --sea-soft:#2c5560;
+      --line:#453040;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    line-height:1.55; padding:20px 14px 40px;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  header{text-align:center; margin-bottom:18px;}
+  header .kicker{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:8px;
+  }
+  h1{font-size:clamp(24px,5.5vw,38px); line-height:1.2; font-weight:normal;}
+  h1 em{color:var(--pink); font-style:italic;}
+  header p{color:var(--muted); font-size:clamp(14px,3.5vw,16px); margin-top:8px;}
+  .player{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative; height:250px; overflow:hidden;
+    background:linear-gradient(180deg, var(--purple-soft) 0%, var(--panel) 80%);
+    border-bottom:1px solid var(--line);
+  }
+  .scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+  .scene.active{opacity:1; pointer-events:auto;}
+  .year{
+    position:absolute; top:14px; left:18px;
+    font-size:clamp(26px,6vw,40px); color:var(--purple); font-style:italic;
+  }
+  .sun{
+    position:absolute; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft) 0%, var(--gold) 70%);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .ground{position:absolute; left:0; right:0; bottom:0; height:52px; background:var(--pink-soft); opacity:.6;}
+  .crown{position:absolute; font-size:44px; animation:bob 3s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* document / paper */
+  .paper{
+    position:absolute; width:130px; height:96px; background:var(--panel);
+    border:2px solid var(--gold); border-radius:6px; padding:12px;
+  }
+  .paper i{display:block; height:5px; background:var(--muted); opacity:.55; border-radius:2px; margin-bottom:7px;}
+  .paper i.struck{background:var(--pink); opacity:1; height:4px; transform:rotate(-2deg);}
+  .paper i.sig{width:55%; background:var(--purple); opacity:.9;}
+  /* practice target */
+  .target{
+    position:absolute; width:76px; height:76px; border-radius:50%;
+    border:2px solid var(--gold);
+    background:radial-gradient(circle, var(--pink) 0 18%, var(--panel) 19% 38%, var(--purple) 39% 58%, var(--panel) 59% 78%, var(--gold-soft) 79% 100%);
+  }
+  /* a raised standard */
+  .standard{position:absolute; width:56px;}
+  .standard .pole{width:4px; height:80px; background:var(--ink); margin:0 auto;}
+  .standard .flag{
+    width:52px; height:32px; background:var(--pink);
+    clip-path:polygon(0 0, 100% 14%, 0 100%);
+    margin-left:4px;
+  }
+  /* ---------- caption ---------- */
+  .caption{padding:20px 22px 8px; min-height:158px;}
+  .caption .ch{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:6px;
+  }
+  .caption h2{font-size:clamp(19px,4.5vw,24px); font-weight:normal; margin-bottom:8px;}
+  .caption p{font-size:clamp(15px,3.8vw,17px); color:var(--ink);}
+  .caption p .fact{border-bottom:2px solid var(--gold);}
+  /* ---------- controls ---------- */
+  .progress{height:6px; background:var(--line); margin:14px 22px 0; border-radius:3px; overflow:hidden;}
+  .progress i{display:block; height:100%; width:0%; background:var(--gold); transition:width .3s linear;}
+  .controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:14px 22px 20px;
+  }
+  button{
+    font-family:Verdana,sans-serif; font-size:13px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:8px 16px;
+  }
+  button:hover{border-color:var(--gold);}
+  button.primary{background:var(--purple); border-color:var(--purple); color:#fff; min-width:96px;}
+  .speeds{margin-left:auto; display:flex; gap:6px;}
+  .speeds button.on{background:var(--purple); color:#fff; border-color:var(--purple);}
+  /* ---------- timeline ---------- */
+  .timeline{display:flex; justify-content:space-between; margin:20px 4px 4px; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:4%; right:4%; height:2px; background:var(--line);
+  }
+  .dot{
+    position:relative; z-index:1; text-align:center; width:16.6%;
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .dot i{
+    display:block; width:18px; height:18px; margin:0 auto 6px; border-radius:50%;
+    background:var(--panel); border:3px solid var(--line); transition:all .3s;
+  }
+  .dot.on i{background:var(--gold); border-color:var(--gold); transform:scale(1.25);}
+  .dot span{font-family:Verdana,sans-serif; font-size:10px; color:var(--muted); display:block;}
+  .dot.on span{color:var(--gold); font-weight:bold;}
+  /* ---------- sources ---------- */
+  .sources{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--muted);
+  }
+  .sources h3{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:10px;
+  }
+  .sources li{margin:0 0 8px 18px;}
+  .sources a{color:var(--purple); word-break:break-all;}
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px;
+    font-family:Verdana,sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokobubu · Visual Learning Trial 09</div>
+    <h1>Rani Lakshmibai: <em>Paper First, Then the Sword</em></h1>
+    <p>Everyone remembers the sword. Almost no one remembers the paperwork — years of petitions, kept page by page, that became her armour. Six chapters on exhausting the pen before the sword.</p>
+  </header>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 : c. 1828 -->
+      <div class="scene" data-scene="0">
+        <div class="year">c. 1828</div>
+        <div class="target" style="left:22%; bottom:56px;"></div>
+        <div class="crown" style="right:16%; bottom:80px; font-size:32px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 2 : 1853 -->
+      <div class="scene" data-scene="1">
+        <div class="year">1853</div>
+        <div class="paper" style="left:20%; bottom:34px;"><i></i><i></i><i></i><i class="sig"></i></div>
+        <div class="crown" style="right:16%; bottom:74px; font-size:40px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 3 : 1854 -->
+      <div class="scene" data-scene="2">
+        <div class="year">1854</div>
+        <div class="crown" style="left:12%; bottom:82px; font-size:30px; opacity:.5;">&#128081;</div>
+        <div class="paper" style="left:32%; bottom:34px;"><i></i><i class="struck"></i><i></i><i></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 4 : 1854-57 -->
+      <div class="scene" data-scene="3">
+        <div class="year">1854&ndash;57</div>
+        <div class="paper" style="left:13%; bottom:40px; width:110px; height:80px;"><i></i><i></i><i></i></div>
+        <div class="paper" style="left:38%; bottom:26px; width:110px; height:80px;"><i></i><i class="sig"></i><i></i></div>
+        <div class="paper" style="right:12%; bottom:38px; width:110px; height:80px;"><i></i><i></i><i class="sig"></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 5 : 1857 -->
+      <div class="scene" data-scene="4">
+        <div class="year">1857</div>
+        <div class="standard" style="left:30%; bottom:48px;"><div class="flag"></div><div class="pole"></div></div>
+        <div class="crown" style="right:16%; bottom:72px; font-size:42px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 6 : 1858 -->
+      <div class="scene" data-scene="5">
+        <div class="year">1858</div>
+        <div class="standard" style="left:20%; bottom:48px;"><div class="flag"></div><div class="pole"></div></div>
+        <div class="sun" style="top:122px; right:16%;"></div>
+        <div class="crown" style="left:52%; bottom:66px; font-size:40px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <div class="ch" id="capCh"></div>
+      <h2 id="capTitle"></h2>
+      <p id="capText"></p>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous chapter">&#9664; Prev</button>
+      <button id="playBtn" class="primary">&#10073;&#10073; Pause</button>
+      <button id="nextBtn" aria-label="Next chapter">Next &#9654;</button>
+      <div class="speeds">
+        <button data-speed="1" class="on">1&times;</button>
+        <button data-speed="1.5">1.5&times;</button>
+        <button data-speed="2">2&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sources">
+    <h3>Sources — every fact on screen comes from these</h3>
+    <ul>
+      <li>Encyclopaedia Britannica, &ldquo;Lakshmi Bai&rdquo; — born c. November 19, 1828?, Jhansi annexed 1854 under the Doctrine of Lapse, petitions rejected, siege under Hugh Rose, died June 17/18, 1858 near Gwalior. <a href="https://www.britannica.com/biography/Lakshmi-Bai">britannica.com/biography/Lakshmi-Bai</a></li>
+      <li>Wikipedia, &ldquo;Lakshmibai, Rani of Jhansi&rdquo; — birth year disputed (1827&ndash;30, or 1835), husband died 1853, Rose captured Jhansi March&ndash;April 1858, Kalpi 22 May, died 18 June 1858 at Gwalior. <a href="https://en.wikipedia.org/wiki/Rani_of_Jhansi">en.wikipedia.org/wiki/Rani_of_Jhansi</a></li>
+    </ul>
+    <p style="margin-top:10px;">Story text adapted from Hokobubu&rsquo;s verified master article &ldquo;Rani Lakshmibai — The Queen Who Rode to War.&rdquo; Her birth year and the exact day of her death are disputed in the sources, and are shown as disputed on screen.</p>
+  </div>
+
+  <footer>Hokobubu · The Eternal Crown — queens and great lives, told as stories.</footer>
+</div>
+
+<script>
+(function(){
+  var chapters = [
+    {
+      label: "Chapter 1 of 6 · Bithoor",
+      title: "An Education Nobody Was Watching",
+      text: "She is born <span class='fact'>around 1828</span> — even the year is argued over; the records offer a choice of dates and no certainty — in Varanasi, and named <span class='fact'>Manikarnika Tambe</span>. She is raised in Bithoor, where she learns to <span class='fact'>ride, fence and shoot alongside the boys</span>: a strange education for a girl, and the most useful one she will ever get. Hold on to that detail. The skills taught for no reason, in a childhood nobody important was watching, will turn out to be the skills her kingdom needs."
+    },
+    {
+      label: "Chapter 2 of 6 · Jhansi",
+      title: "An Heir, Adopted in the Open",
+      text: "She marries the Maharaja of Jhansi, <span class='fact'>Gangadhar Rao</span>. Their infant son dies, and they <span class='fact'>adopt a son as their heir</span> — Damodar Rao, a young relative — as their law and custom allows. Before her husband's death the adoption is made properly, in the open, the way such things are done when a house is putting its affairs in order. When her husband dies in <span class='fact'>1853</span>, the paperwork of her house is, by her own law, complete."
+    },
+    {
+      label: "Chapter 3 of 6 · The Clause",
+      title: "A Kingdom Taken by a Paragraph",
+      text: "The British East India Company reaches for its rulebook. Under its <span class='fact'>Doctrine of Lapse</span>, an adopted heir does not count. The Company refuses to recognise the adoption, and in <span class='fact'>March 1854</span> Jhansi is annexed — her kingdom taken not by an army, but by a clause. Nothing about her dispossession is chaotic or accidental. It is done in good order, with forms, by men who believed a paragraph outweighed a kingdom's own law and custom."
+    },
+    {
+      label: "Chapter 4 of 6 · The Petitions",
+      title: "Every Door, Closed Politely",
+      text: "So she does what the powerless are told to do: she <span class='fact'>petitions</span>. Case after case, appeal after appeal, <span class='fact'>all the way to London</span>. Every door closes politely in her face — and she keeps every page of it. She is not waiting; she is exhausting, deliberately, document by document, every remedy the Company's own system claims to offer. The petitions fail as petitions. As a record, they succeed completely: no honest person will ever be able to say she did not try the pen before the sword."
+    },
+    {
+      label: "Chapter 5 of 6 · The Uprising",
+      title: "The Same Claim, a New Instrument",
+      text: "Then comes the <span class='fact'>uprising of 1857</span>, and the rebellion reaches Jhansi. After the mutiny there, she <span class='fact'>takes over the rulership</span> of the state and raises an army. Consider the irony: the woman the Company retired on a pension clause becomes a ruler again — not by their permission, which she spent years requesting, but by necessity, which does not ask permission. The claim is identical. Only the instrument has changed."
+    },
+    {
+      label: "Chapter 6 of 6 · Gwalior",
+      title: "The Record Outlives the Clause",
+      text: "In the <span class='fact'>spring of 1858</span> Sir Hugh Rose besieges her fort, through March and into April. She slips out at night, on horseback, rides to Kalpi, and joins Tantia Tope. Rose defeats the rebels at Kalpi on <span class='fact'>22 May</span>; they move on to Gwalior and help take it at the start of June. There her story ends the way the paperwork never could: she dies fighting near Gwalior that June, at Kotah-ki-Serai, on the <span class='fact'>17th or the 18th</span> — the accounts differ by a day, and both dates are left standing. Even Rose is reported to have called her <span class='fact'>the most dangerous of the rebel leaders</span>. India still repeats what she is remembered for saying: &ldquo;I will not give up my Jhansi.&rdquo;"
+    }
+  ];
+
+  var stage = document.getElementById('stage');
+  var scenes = stage.querySelectorAll('.scene');
+  var capCh = document.getElementById('capCh');
+  var capTitle = document.getElementById('capTitle');
+  var capText = document.getElementById('capText');
+  var bar = document.getElementById('bar');
+  var playBtn = document.getElementById('playBtn');
+  var timeline = document.getElementById('timeline');
+
+  var idx = 0, playing = true, speed = 1, timer = null, elapsed = 0;
+  var BASE = 11000; /* ms per chapter at 1x */
+
+  chapters.forEach(function(c, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to chapter ' + (i+1));
+    d.innerHTML = '<i></i><span>' + ['c.1828','1853','1854','1854–57','1857','1858'][i] + '</span>';
+    d.addEventListener('click', function(){ goTo(i); restart(); });
+    timeline.appendChild(d);
+  });
+  var dots = timeline.querySelectorAll('.dot');
+
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    capCh.textContent = chapters[idx].label;
+    capTitle.textContent = chapters[idx].title;
+    capText.innerHTML = chapters[idx].text;
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(chapters.length - 1, i)); elapsed = 0; render(); }
+  function tick(){
+    elapsed += 250;
+    var total = BASE / speed;
+    bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+    if (elapsed >= total){
+      if (idx < chapters.length - 1){ goTo(idx + 1); }
+      else { pause(); bar.style.width = '100%'; }
+    }
+  }
+  function start(){ if (!timer){ timer = setInterval(tick, 250); } }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){ playing = true; playBtn.innerHTML = '&#10073;&#10073; Pause'; start(); }
+  function pause(){ playing = false; playBtn.innerHTML = '&#9654; Play'; stop(); }
+  function restart(){ if (playing){ stop(); start(); } }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ goTo(idx - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ goTo(idx + 1); restart(); });
+  document.querySelectorAll('.speeds button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.speeds button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); speed = parseFloat(b.getAttribute('data-speed'));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ goTo(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft'){ goTo(idx - 1); restart(); }
+    if (e.key === ' '){ e.preventDefault(); playing ? pause() : play(); }
+  });
+
+  render(); start();
+})();
+</script>
+</body>
+</html>

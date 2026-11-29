@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleopatra: One Negotiation at a Time — A Visual Walkthrough</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --panel:#fffdf8; --ink:#2b2118; --muted:#7a6a55;
+    --gold:#c9962e; --gold-soft:#e9cf8f; --nile:#2e7d8c; --nile-soft:#a8d3da;
+    --line:#e2d7c3; --accent:#8c3b2e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --panel:#221c17; --ink:#f0e6d6; --muted:#b3a28a;
+      --gold:#e0aa3e; --gold-soft:#8a6a2a; --nile:#57b7c7; --nile-soft:#2c5560;
+      --line:#3d332a; --accent:#e08a76;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    line-height:1.55; padding:20px 14px 40px;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  header{text-align:center; margin-bottom:18px;}
+  header .kicker{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:8px;
+  }
+  h1{font-size:clamp(24px,5.5vw,38px); line-height:1.2; font-weight:normal;}
+  h1 em{color:var(--accent); font-style:italic;}
+  header p{color:var(--muted); font-size:clamp(14px,3.5vw,16px); margin-top:8px;}
+  .player{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative; height:250px; overflow:hidden;
+    background:linear-gradient(180deg, var(--nile-soft) 0%, var(--panel) 78%);
+    border-bottom:1px solid var(--line);
+  }
+  .scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+  .scene.active{opacity:1; pointer-events:auto;}
+  .year{
+    position:absolute; top:14px; left:18px;
+    font-size:clamp(26px,6vw,40px); color:var(--gold); font-style:italic;
+  }
+  .sun{
+    position:absolute; top:26px; right:34px; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft) 0%, var(--gold) 70%);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .ground{position:absolute; left:0; right:0; bottom:0; height:56px; background:var(--gold-soft); opacity:.55;}
+  .nile{position:absolute; left:0; right:0; bottom:0; height:40px; overflow:hidden;}
+  .nile .wave{
+    position:absolute; bottom:0; width:200%; height:40px;
+    background:
+      radial-gradient(circle at 25px -8px, transparent 30px, var(--nile) 31px);
+    background-size:50px 40px; opacity:.75;
+    animation:flow 5s linear infinite;
+  }
+  @keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50px)}}
+  .pyramid{
+    position:absolute; bottom:52px; width:0; height:0;
+    border-left:52px solid transparent; border-right:52px solid transparent;
+    border-bottom:84px solid var(--gold);
+    opacity:.85;
+  }
+  .pyramid.small{border-left-width:34px; border-right-width:34px; border-bottom-width:56px; opacity:.6;}
+  .ship{position:absolute; bottom:34px; animation:sail 6s ease-in-out infinite;}
+  .ship .hull{width:74px; height:16px; background:var(--accent); border-radius:0 0 30px 30px;}
+  .ship .mast{width:4px; height:52px; background:var(--ink); margin:0 auto;}
+  .ship .sail{
+    width:0; height:0; margin:0 auto;
+    border-left:24px solid transparent; border-right:6px solid transparent;
+    border-bottom:40px solid var(--panel);
+  }
+  @keyframes sail{0%,100%{transform:translateX(0) rotate(-1.5deg)}50%{transform:translateX(26px) rotate(1.5deg)}}
+  .coin{
+    position:absolute; width:30px; height:30px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--gold-soft), var(--gold));
+    border:2px solid var(--gold); color:#fff; text-align:center;
+    font-size:15px; line-height:27px; font-family:Verdana,sans-serif;
+    animation:bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .scale{position:absolute; bottom:60px; left:50%; transform:translateX(-50%); text-align:center;}
+  .scale .beam{width:190px; height:5px; background:var(--ink); border-radius:3px; animation:tilt 4.5s ease-in-out infinite; transform-origin:center;}
+  @keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .scale .post{width:5px; height:64px; background:var(--ink); margin:0 auto;}
+  .scale .base{width:64px; height:8px; background:var(--ink); margin:0 auto; border-radius:3px;}
+  .crown{position:absolute; font-size:44px; animation:bob 3s ease-in-out infinite;}
+  .figure{
+    position:absolute; bottom:52px; width:16px; height:52px; border-radius:8px 8px 0 0;
+    background:var(--accent);
+  }
+  .figure.rome{background:var(--nile);}
+  .vs{
+    position:absolute; bottom:118px; left:50%; transform:translateX(-50%);
+    font-family:Verdana,sans-serif; font-size:12px; letter-spacing:2px; color:var(--muted);
+  }
+  .flag{position:absolute; bottom:52px; width:5px; height:88px; background:var(--ink);}
+  .flag i{
+    display:block; width:36px; height:22px; background:var(--accent);
+    animation:waveflag 1.6s ease-in-out infinite; transform-origin:left center;
+  }
+  @keyframes waveflag{0%,100%{transform:skewY(0deg)}50%{transform:skewY(7deg)}}
+  /* ---------- caption ---------- */
+  .caption{padding:20px 22px 8px; min-height:158px;}
+  .caption .ch{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .caption h2{font-size:clamp(19px,4.5vw,24px); font-weight:normal; margin-bottom:8px;}
+  .caption p{font-size:clamp(15px,3.8vw,17px); color:var(--ink);}
+  .caption p .fact{border-bottom:2px solid var(--gold-soft);}
+  /* ---------- controls ---------- */
+  .progress{height:6px; background:var(--line); margin:14px 22px 0; border-radius:3px; overflow:hidden;}
+  .progress i{display:block; height:100%; width:0%; background:var(--gold); transition:width .3s linear;}
+  .controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:14px 22px 20px;
+  }
+  button{
+    font-family:Verdana,sans-serif; font-size:13px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:8px 16px;
+  }
+  button:hover{border-color:var(--gold);}
+  button.primary{background:var(--gold); border-color:var(--gold); color:#fff; min-width:96px;}
+  .speeds{margin-left:auto; display:flex; gap:6px;}
+  .speeds button.on{background:var(--gold); color:#fff; border-color:var(--gold);}
+  /* ---------- timeline ---------- */
+  .timeline{display:flex; justify-content:space-between; margin:20px 4px 4px; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:4%; right:4%; height:2px; background:var(--line);
+  }
+  .dot{
+    position:relative; z-index:1; text-align:center; width:16.6%;
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .dot i{
+    display:block; width:18px; height:18px; margin:0 auto 6px; border-radius:50%;
+    background:var(--panel); border:3px solid var(--line); transition:all .3s;
+  }
+  .dot.on i{background:var(--gold); border-color:var(--gold); transform:scale(1.25);}
+  .dot span{font-family:Verdana,sans-serif; font-size:10px; color:var(--muted); display:block;}
+  .dot.on span{color:var(--gold); font-weight:bold;}
+  /* ---------- sources ---------- */
+  .sources{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--muted);
+  }
+  .sources h3{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:10px;
+  }
+  .sources li{margin:0 0 8px 18px;}
+  .sources a{color:var(--nile); word-break:break-all;}
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px;
+    font-family:Verdana,sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokobubu · Visual Learning Trial 01</div>
+    <h1>Cleopatra: <em>One Negotiation at a Time</em></h1>
+    <p>How a teenage queen kept Egypt out of Rome's hands for twenty-one years — six chapters, one bargain repeated at higher and higher stakes.</p>
+  </header>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 : 69 BC -->
+      <div class="scene" data-scene="0">
+        <div class="year">69 BC</div>
+        <div class="sun"></div>
+        <div class="pyramid" style="left:12%;"></div>
+        <div class="pyramid small" style="left:30%;"></div>
+        <div class="pyramid small" style="right:14%;"></div>
+        <div class="coin" style="right:22%; bottom:150px;">&#216;</div>
+        <div class="ground"></div>
+        <div class="nile"><div class="wave"></div></div>
+      </div>
+      <!-- Scene 2 : 51 BC -->
+      <div class="scene" data-scene="1">
+        <div class="year">51 BC</div>
+        <div class="crown" style="left:16%; bottom:130px;">&#128081;</div>
+        <div class="figure" style="left:24%;"></div>
+        <div class="vs">SHARED THRONE</div>
+        <div class="figure rome" style="right:24%;"></div>
+        <div class="crown" style="right:16%; bottom:130px;">&#128081;</div>
+        <div class="ground"></div>
+        <div class="nile"><div class="wave"></div></div>
+      </div>
+      <!-- Scene 3 : 48-47 BC -->
+      <div class="scene" data-scene="2">
+        <div class="year">48&ndash;47 BC</div>
+        <div class="ship" style="left:16%;">
+          <div class="sail"></div><div class="mast"></div><div class="hull"></div>
+        </div>
+        <div class="coin" style="left:52%; bottom:170px;">$</div>
+        <div class="coin" style="left:60%; bottom:130px; animation-delay:.5s;">$</div>
+        <div class="coin" style="left:68%; bottom:170px; animation-delay:1s;">$</div>
+        <div class="ground"></div>
+        <div class="nile"><div class="wave"></div></div>
+      </div>
+      <!-- Scene 4 : 44 BC -->
+      <div class="scene" data-scene="3">
+        <div class="year">44 BC</div>
+        <div class="crown" style="left:44%; bottom:140px;">&#128081;</div>
+        <div class="figure" style="left:38%; height:64px;"></div>
+        <div class="figure" style="left:56%; height:30px; border-radius:8px;"></div>
+        <div class="ground"></div>
+        <div class="nile"><div class="wave"></div></div>
+      </div>
+      <!-- Scene 5 : 41 BC -->
+      <div class="scene" data-scene="4">
+        <div class="year">41 BC</div>
+        <div class="scale">
+          <div class="beam"></div><div class="post"></div><div class="base"></div>
+        </div>
+        <div class="coin" style="left:18%; bottom:120px;">$</div>
+        <div class="coin" style="right:18%; bottom:120px; animation-delay:.7s;">$</div>
+        <div class="ground"></div>
+        <div class="nile"><div class="wave"></div></div>
+      </div>
+      <!-- Scene 6 : 31-30 BC -->
+      <div class="scene" data-scene="5">
+        <div class="year">31&ndash;30 BC</div>
+        <div class="ship" style="left:12%;">
+          <div class="sail"></div><div class="mast"></div><div class="hull"></div>
+        </div>
+        <div class="flag" style="right:20%;"><i></i></div>
+        <div class="ground"></div>
+        <div class="nile"><div class="wave"></div></div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <div class="ch" id="capCh"></div>
+      <h2 id="capTitle"></h2>
+      <p id="capText"></p>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous chapter">&#9664; Prev</button>
+      <button id="playBtn" class="primary">&#10073;&#10073; Pause</button>
+      <button id="nextBtn" aria-label="Next chapter">Next &#9654;</button>
+      <div class="speeds">
+        <button data-speed="1" class="on">1&times;</button>
+        <button data-speed="1.5">1.5&times;</button>
+        <button data-speed="2">2&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sources">
+    <h3>Sources — every fact on screen comes from these</h3>
+    <ul>
+      <li>Encyclopaedia Britannica, &ldquo;Cleopatra, queen of Egypt&rdquo; — reign 51&ndash;30 BC, co-rulers, Actium, death. <a href="https://www.britannica.com/biography/Cleopatra-queen-of-Egypt">britannica.com/biography/Cleopatra-queen-of-Egypt</a></li>
+      <li>Wikipedia, &ldquo;Cleopatra&rdquo; — born 70/69 BC, died 10 or 12 August 30 BC, the only Ptolemaic ruler known to have learned Egyptian. <a href="https://en.wikipedia.org/wiki/Cleopatra">en.wikipedia.org/wiki/Cleopatra</a></li>
+      <li>World History Encyclopedia, &ldquo;Timeline: Cleopatra VII&rdquo; — Caesarion born 23 June 47 BC, Battle of Actium 2 September 31 BC. <a href="https://www.worldhistory.org/timeline/Cleopatra_VII/">worldhistory.org/timeline/Cleopatra_VII</a></li>
+    </ul>
+    <p style="margin-top:10px;">Story text adapted from Hokobubu&rsquo;s verified master article &ldquo;Cleopatra — The Queen Who Spoke Nine Languages.&rdquo; Legends and disputed details are labelled as such in the master and are not presented as fact here.</p>
+  </div>
+
+  <footer>Hokobubu · The Eternal Crown — queens and great lives, told as stories.</footer>
+</div>
+
+<script>
+(function(){
+  var chapters = [
+    {
+      label: "Chapter 1 of 6 · Alexandria",
+      title: "A Greek Princess Who Learned Egypt's Language",
+      text: "Cleopatra is born in Alexandria around <span class='fact'>69 BC</span>, into a Macedonian Greek dynasty that has ruled Egypt for three hundred years without learning its language. She will be the <span class='fact'>only Ptolemaic ruler known to have learned Egyptian</span> — and eventually to speak nine languages. Her first power move is not an army. It is comprehension."
+    },
+    {
+      label: "Chapter 2 of 6 · The Shared Throne",
+      title: "Eighteen Years Old, and the Partnership Breaks",
+      text: "In <span class='fact'>51 BC</span> her father dies and Cleopatra, aged eighteen, takes the throne — sharing it, as custom demands, with her brother <span class='fact'>Ptolemy XIII</span>. Within a couple of years the partnership breaks into civil war, and she is driven out of her own capital: a queen in exile from the city that bears her dynasty's name."
+    },
+    {
+      label: "Chapter 3 of 6 · The Caesar Bargain",
+      title: "Rome Comes for Grain, Gold and a Fleet",
+      text: "Rome's civil war sails into her harbour: Pompey is killed in Egypt in <span class='fact'>48 BC</span>, and Julius Caesar arrives in Alexandria. Caesar needs Egypt stable, solvent and friendly; Cleopatra needs a road back to her throne. By <span class='fact'>47 BC</span> she is back on it — and her son <span class='fact'>Caesarion is born on 23 June</span> that year. Both sides were doing arithmetic, and both got what they paid for."
+    },
+    {
+      label: "Chapter 4 of 6 · Alone Again",
+      title: "A Small Boy Becomes the Future of a Dynasty",
+      text: "Caesar is assassinated on <span class='fact'>15 March 44 BC</span>, and her co-ruler Ptolemy XIV dies. Cleopatra names the infant Caesarion her co-ruler. To Rome he is Caesar's son; to Egypt, a king; to her, living proof that her line is not a footnote in Rome's story but a dynasty with a future."
+    },
+    {
+      label: "Chapter 5 of 6 · The Antony Alliance",
+      title: "The Same Bargain, at Higher Stakes",
+      text: "In <span class='fact'>41 BC</span> she meets Mark Antony at Tarsus. The meeting becomes an alliance: Egypt's treasury underwrites his campaigns, and in exchange Egypt stays unswallowed. The goods on the table never change — grain, gold, a fleet, a treasury that can pay for a war. For a decade, the bargain holds."
+    },
+    {
+      label: "Chapter 6 of 6 · Actium and the End",
+      title: "Twenty-One Years — Longer Than Most Conquerors Hold What They Take",
+      text: "Octavian understands the same arithmetic: the world has room for one paymaster, not two. On <span class='fact'>2 September 31 BC</span>, at Actium, he defeats Antony and Cleopatra. In <span class='fact'>August 30 BC, aged thirty-nine</span>, she dies in Alexandria, and Egypt becomes a Roman province — the swallowing she spent a whole reign preventing arrives within weeks of her death. It was never Egypt's weakness that kept it alive. It was the woman."
+    }
+  ];
+
+  var stage = document.getElementById('stage');
+  var scenes = stage.querySelectorAll('.scene');
+  var capCh = document.getElementById('capCh');
+  var capTitle = document.getElementById('capTitle');
+  var capText = document.getElementById('capText');
+  var bar = document.getElementById('bar');
+  var playBtn = document.getElementById('playBtn');
+  var timeline = document.getElementById('timeline');
+
+  var idx = 0, playing = true, speed = 1, timer = null, elapsed = 0;
+  var BASE = 11000; /* ms per chapter at 1x */
+
+  chapters.forEach(function(c, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to chapter ' + (i+1));
+    d.innerHTML = '<i></i><span>' + ['69 BC','51 BC','47 BC','44 BC','41 BC','30 BC'][i] + '</span>';
+    d.addEventListener('click', function(){ goTo(i); restart(); });
+    timeline.appendChild(d);
+  });
+  var dots = timeline.querySelectorAll('.dot');
+
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    capCh.textContent = chapters[idx].label;
+    capTitle.textContent = chapters[idx].title;
+    capText.innerHTML = chapters[idx].text;
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(chapters.length - 1, i)); elapsed = 0; render(); }
+  function tick(){
+    elapsed += 250;
+    var total = BASE / speed;
+    bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+    if (elapsed >= total){
+      if (idx < chapters.length - 1){ goTo(idx + 1); }
+      else { pause(); bar.style.width = '100%'; }
+    }
+  }
+  function start(){ if (!timer){ timer = setInterval(tick, 250); } }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){ playing = true; playBtn.innerHTML = '&#10073;&#10073; Pause'; start(); }
+  function pause(){ playing = false; playBtn.innerHTML = '&#9654; Play'; stop(); }
+  function restart(){ if (playing){ stop(); start(); } }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ goTo(idx - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ goTo(idx + 1); restart(); });
+  document.querySelectorAll('.speeds button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.speeds button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); speed = parseFloat(b.getAttribute('data-speed'));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ goTo(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft'){ goTo(idx - 1); restart(); }
+    if (e.key === ' '){ e.preventDefault(); playing ? pause() : play(); }
+  });
+
+  render(); start();
+})();
+</script>
+</body>
+</html>

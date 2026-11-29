@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Lessons — Ten Queens, Ten Decisions · Hokobubu</title>
+<meta name="description" content="Ten animated, interactive lessons from the lives of history's queens. Press play and walk through each queen's turning points, one chapter at a time. Free to play.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#e75480; --pink-soft:#fdf0f4; --gold:#b8860b; --gold-bright:#d4a017;
+    --purple:#5b2a86; --ink:#2b2230; --muted:#6f6472; --line:#ead9e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'EB Garamond',Georgia,'Times New Roman',serif;color:var(--ink);background:#fffafc;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{padding:34px 0 6px;text-align:center}
+  .brand{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);text-decoration:none}
+  .brand:hover{color:var(--pink)}
+  .rule{display:flex;justify-content:center;padding:14px 0 2px}
+  h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;margin:8px 0 10px;font-weight:600}
+  h1 em{color:var(--pink);font-style:italic}
+  .sub{font-size:clamp(18px,2.4vw,22px);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.45}
+  .how{margin:26px auto 4px;max-width:640px;background:var(--pink-soft);border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-size:18px;line-height:1.5}
+  .how strong{color:var(--purple)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:30px 0 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;text-decoration:none;color:var(--ink);display:block;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--gold-bright);box-shadow:0 10px 26px rgba(91,42,134,.12)}
+  .q{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .card h2{font-size:25px;line-height:1.15;margin:7px 0 8px;font-weight:600}
+  .card p{font-size:18px;line-height:1.45;color:var(--muted);margin:0 0 14px}
+  .play{font-size:18px;color:var(--pink);font-weight:600}
+  .card:hover .play{color:var(--purple)}
+  footer{padding:34px 0 46px;text-align:center;color:var(--muted);font-size:17px;line-height:1.6}
+  footer a{color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">← Hokobubu</a>
+    <div class="rule" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8L12 2z" fill="#d4a017"/></svg>
+    </div>
+    <h1>Ten Queens, <em>Ten Decisions</em></h1>
+    <p class="sub">Each lesson is a short animated walk through one queen's life — six chapters, one turning point at a time. No reading marathons: press play and watch her choices happen.</p>
+    <div class="how"><strong>How it works:</strong> open a lesson, press play, and step through the chapters. Every fact is checked and sourced at the foot of the page. Free to play, on phone or desktop.</div>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="cleopatra-walkthrough.html">
+      <div class="q">Cleopatra · Egypt</div>
+      <h2>One Negotiation at a Time</h2>
+      <p>She kept raising the same chip — negotiation, not seduction.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="wuzetian-walkthrough.html">
+      <div class="q">Wu Zetian · China</div>
+      <h2>Power Before the Title</h2>
+      <p>The signature came last; power first.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="elizabeth-walkthrough.html">
+      <div class="q">Elizabeth I · England</div>
+      <h2>The Queen Who Wouldn't Sign</h2>
+      <p>Control the timing — don't sign, don't marry, don't name an heir.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="catherine-walkthrough.html">
+      <div class="q">Catherine the Great · Russia</div>
+      <h2>Preparation Is Infrastructure</h2>
+      <p>She learned the language, the court and the army before she ever reached for the crown.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="mariatheresa-walkthrough.html">
+      <div class="q">Maria Theresa · Austria</div>
+      <h2>Allies, Not Signatures</h2>
+      <p>Promises are worth less than allies.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="victoria-walkthrough.html">
+      <div class="q">Queen Victoria · Britain</div>
+      <h2>Routine Is Power</h2>
+      <p>Sixty-three years on the throne, built one ordinary working day at a time.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="isabella-walkthrough.html">
+      <div class="q">Isabella I · Spain</div>
+      <h2>The One Who Signed</h2>
+      <p>The signer's responsibility — what it means to put your name to a decision.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="mary-walkthrough.html">
+      <div class="q">Mary, Queen of Scots · Scotland</div>
+      <h2>The Record in Her Own Hand</h2>
+      <p>Crowned at six days old, imprisoned for eighteen years — and she never stopped writing.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="rani-walkthrough.html">
+      <div class="q">Rani Lakshmibai · India</div>
+      <h2>Paper First, Then the Sword</h2>
+      <p>She petitioned, documented and appealed — and only then rode to war.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+    <a class="card" href="nefertiti-walkthrough.html">
+      <div class="q">Nefertiti · Egypt</div>
+      <h2>Seen Is Not the Same as Remembered</h2>
+      <p>The most visible queen of her age — then three thousand years of silence.</p>
+      <span class="play">Play the lesson →</span>
+    </a>
+  </div>
+
+  <footer>
+    <p>Want the stories behind the lessons? <a href="../#samples">Read the ten queens' full stories</a> — free on this site.<br>
+    Printable story cards, posters and the classroom set live in <a href="../#shop">the shop</a>.</p>
+    <p>© Hokobubu · Queens of history, told as stories.</p>
+  </footer>
+</div>
+</body>
+</html>

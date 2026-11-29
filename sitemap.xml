@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://hokobubu.github.io/</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://hokobubu.github.io/</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/cleopatra-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/wuzetian-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/elizabeth-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/catherine-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/mariatheresa-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/victoria-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/isabella-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/mary-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/rani-walkthrough.html</loc></url>
+  <url><loc>https://hokobubu.github.io/lessons/nefertiti-walkthrough.html</loc></url>
 </urlset>

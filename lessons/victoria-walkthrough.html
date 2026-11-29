@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen Victoria: Routine Is Power — A Visual Walkthrough</title>
+<style>
+  :root{
+    --bg:#fdf3f6; --panel:#fffafd; --ink:#33202b; --muted:#8a6d7c;
+    --gold:#c9962e; --gold-soft:#e9cf8f;
+    --purple:#7b3fa0; --purple-soft:#e3ccf2;
+    --pink:#d6336c; --pink-soft:#f7c9da;
+    --sea:#2e7d8c; --sea-soft:#a8d3da;
+    --line:#ecd9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1218; --panel:#291a22; --ink:#f5e8ee; --muted:#c2a5b4;
+      --gold:#e0aa3e; --gold-soft:#8a6a2a;
+      --purple:#b07fd4; --purple-soft:#4a2c5e;
+      --pink:#f06a97; --pink-soft:#5e2c3f;
+      --sea:#57b7c7; --sea-soft:#2c5560;
+      --line:#453040;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    line-height:1.55; padding:20px 14px 40px;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  header{text-align:center; margin-bottom:18px;}
+  header .kicker{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:8px;
+  }
+  h1{font-size:clamp(24px,5.5vw,38px); line-height:1.2; font-weight:normal;}
+  h1 em{color:var(--pink); font-style:italic;}
+  header p{color:var(--muted); font-size:clamp(14px,3.5vw,16px); margin-top:8px;}
+  .player{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative; height:250px; overflow:hidden;
+    background:linear-gradient(180deg, var(--purple-soft) 0%, var(--panel) 80%);
+    border-bottom:1px solid var(--line);
+  }
+  .scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+  .scene.active{opacity:1; pointer-events:auto;}
+  .year{
+    position:absolute; top:14px; left:18px;
+    font-size:clamp(26px,6vw,40px); color:var(--purple); font-style:italic;
+  }
+  .sun{
+    position:absolute; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft) 0%, var(--gold) 70%);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .ground{position:absolute; left:0; right:0; bottom:0; height:52px; background:var(--pink-soft); opacity:.6;}
+  .crown{position:absolute; font-size:44px; animation:bob 3s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* document / paper */
+  .paper{
+    position:absolute; width:130px; height:96px; background:var(--panel);
+    border:2px solid var(--gold); border-radius:6px; padding:12px;
+  }
+  .paper i{display:block; height:5px; background:var(--muted); opacity:.55; border-radius:2px; margin-bottom:7px;}
+  .paper i.struck{background:var(--pink); opacity:1; height:4px; transform:rotate(-2deg);}
+  .paper i.sig{width:55%; background:var(--purple); opacity:.9;}
+  /* a bed, moved on the first day */
+  .bed{
+    position:absolute; width:128px; height:40px; background:var(--panel);
+    border:2px solid var(--gold); border-radius:6px;
+  }
+  .bed::before{
+    content:''; position:absolute; left:8px; top:7px; width:30px; height:24px;
+    background:var(--pink-soft); border-radius:4px;
+  }
+  .bed::after{
+    content:''; position:absolute; left:0; right:0; bottom:-9px; height:7px;
+    border-left:4px solid var(--gold); border-right:4px solid var(--gold);
+  }
+  /* ---------- caption ---------- */
+  .caption{padding:20px 22px 8px; min-height:158px;}
+  .caption .ch{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:6px;
+  }
+  .caption h2{font-size:clamp(19px,4.5vw,24px); font-weight:normal; margin-bottom:8px;}
+  .caption p{font-size:clamp(15px,3.8vw,17px); color:var(--ink);}
+  .caption p .fact{border-bottom:2px solid var(--gold);}
+  /* ---------- controls ---------- */
+  .progress{height:6px; background:var(--line); margin:14px 22px 0; border-radius:3px; overflow:hidden;}
+  .progress i{display:block; height:100%; width:0%; background:var(--gold); transition:width .3s linear;}
+  .controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:14px 22px 20px;
+  }
+  button{
+    font-family:Verdana,sans-serif; font-size:13px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:8px 16px;
+  }
+  button:hover{border-color:var(--gold);}
+  button.primary{background:var(--purple); border-color:var(--purple); color:#fff; min-width:96px;}
+  .speeds{margin-left:auto; display:flex; gap:6px;}
+  .speeds button.on{background:var(--purple); color:#fff; border-color:var(--purple);}
+  /* ---------- timeline ---------- */
+  .timeline{display:flex; justify-content:space-between; margin:20px 4px 4px; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:4%; right:4%; height:2px; background:var(--line);
+  }
+  .dot{
+    position:relative; z-index:1; text-align:center; width:16.6%;
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .dot i{
+    display:block; width:18px; height:18px; margin:0 auto 6px; border-radius:50%;
+    background:var(--panel); border:3px solid var(--line); transition:all .3s;
+  }
+  .dot.on i{background:var(--gold); border-color:var(--gold); transform:scale(1.25);}
+  .dot span{font-family:Verdana,sans-serif; font-size:10px; color:var(--muted); display:block;}
+  .dot.on span{color:var(--gold); font-weight:bold;}
+  /* ---------- sources ---------- */
+  .sources{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--muted);
+  }
+  .sources h3{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:10px;
+  }
+  .sources li{margin:0 0 8px 18px;}
+  .sources a{color:var(--purple); word-break:break-all;}
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px;
+    font-family:Verdana,sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokobubu · Visual Learning Trial 06</div>
+    <h1>Queen Victoria: <em>Routine Is Power</em></h1>
+    <p>Watched every hour of her childhood, she turned the timetable itself into a throne — and out-worked an empire for sixty-three years. Six chapters on the power of the daily desk.</p>
+  </header>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 : 1837 -->
+      <div class="scene" data-scene="0">
+        <div class="year">1837</div>
+        <div class="bed" style="left:20%; bottom:66px;"></div>
+        <div class="crown" style="right:16%; bottom:78px; font-size:36px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 2 : 1840 -->
+      <div class="scene" data-scene="1">
+        <div class="year">1840</div>
+        <div class="paper" style="left:16%; bottom:34px;"><i></i><i></i><i></i><i class="sig"></i></div>
+        <div class="paper" style="left:36%; bottom:24px;"><i></i><i></i><i class="sig"></i></div>
+        <div class="crown" style="right:13%; bottom:80px; font-size:34px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 3 : 1861 -->
+      <div class="scene" data-scene="2">
+        <div class="year">1861</div>
+        <div class="paper" style="left:14%; bottom:38px; width:84px; height:60px;"><i></i><i></i></div>
+        <div class="crown" style="left:46%; bottom:98px; font-size:30px; opacity:.55;">&#128081;</div>
+        <div class="paper" style="left:44%; bottom:28px; width:84px; height:60px;"><i></i><i class="sig"></i></div>
+        <div class="paper" style="right:13%; bottom:42px; width:84px; height:60px;"><i></i><i></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 4 : 1876 -->
+      <div class="scene" data-scene="3">
+        <div class="year">1876</div>
+        <div class="sun" style="top:120px; right:15%;"></div>
+        <div class="crown" style="left:50%; margin-left:-27px; bottom:66px; font-size:54px;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 5 : 1897 -->
+      <div class="scene" data-scene="4">
+        <div class="year">1897</div>
+        <div class="paper" style="left:11%; bottom:30px; width:100px; height:76px;"><i></i><i></i><i></i></div>
+        <div class="crown" style="left:50%; margin-left:-26px; bottom:68px; font-size:52px;">&#128081;</div>
+        <div class="paper" style="right:11%; bottom:30px; width:100px; height:76px;"><i></i><i></i><i></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 6 : 1901 -->
+      <div class="scene" data-scene="5">
+        <div class="year">1901</div>
+        <div class="paper" style="left:20%; bottom:34px;"><i></i><i></i><i></i><i class="sig"></i></div>
+        <div class="crown" style="right:18%; bottom:68px; font-size:44px; opacity:.85;">&#128081;</div>
+        <div class="ground"></div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <div class="ch" id="capCh"></div>
+      <h2 id="capTitle"></h2>
+      <p id="capText"></p>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous chapter">&#9664; Prev</button>
+      <button id="playBtn" class="primary">&#10073;&#10073; Pause</button>
+      <button id="nextBtn" aria-label="Next chapter">Next &#9654;</button>
+      <div class="speeds">
+        <button data-speed="1" class="on">1&times;</button>
+        <button data-speed="1.5">1.5&times;</button>
+        <button data-speed="2">2&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sources">
+    <h3>Sources — every fact on screen comes from these</h3>
+    <ul>
+      <li>Encyclopaedia Britannica, &ldquo;Victoria&rdquo; — born 24 May 1819, queen 1837&ndash;1901, Empress of India from 1876, married Albert 10 February 1840. <a href="https://www.britannica.com/biography/Victoria-queen-of-United-Kingdom">britannica.com/biography/Victoria-queen-of-United-Kingdom</a></li>
+      <li>Wikipedia, &ldquo;Queen Victoria&rdquo; — reign 20 June 1837 &ndash; 22 January 1901, Albert's death 1861, Diamond Jubilee procession 22 June 1897, nine children. <a href="https://en.wikipedia.org/wiki/Queen_Victoria">en.wikipedia.org/wiki/Queen_Victoria</a></li>
+    </ul>
+    <p style="margin-top:10px;">Story text adapted from Hokobubu&rsquo;s verified master article &ldquo;Queen Victoria — The Teenager Who Inherited the World.&rdquo; Legends and disputed details are labelled as such in the master and are not presented as fact here.</p>
+  </div>
+
+  <footer>Hokobubu · The Eternal Crown — queens and great lives, told as stories.</footer>
+</div>
+
+<script>
+(function(){
+  var chapters = [
+    {
+      label: "Chapter 1 of 6 · The Cage Opens",
+      title: "First Day, One Bed Moved",
+      text: "She is born on <span class='fact'>24 May 1819</span> at Kensington Palace, and raised under the <span class='fact'>Kensington System</span> — a regime of rules that dictates when she eats, when she sleeps, who she may talk to; watched so closely she can barely breathe. On <span class='fact'>20 June 1837</span> her uncle William IV dies and, at <span class='fact'>eighteen</span>, she succeeds him. Her first act as queen is small and total: she asks for <span class='fact'>her bed to be moved out of her mother's room</span>. One bed, one room, one line drawn — announced in the smallest possible currency, so nobody can make a battle of it."
+    },
+    {
+      label: "Chapter 2 of 6 · The Partnership",
+      title: "The Empire Runs on Paper",
+      text: "On <span class='fact'>10 February 1840</span> she marries her cousin <span class='fact'>Albert</span> of Saxe-Coburg and Gotha. They will have <span class='fact'>nine children</span>, and the marriage becomes a working partnership at the desk as much as a family at home — years of papers, letters and decisions, shared. People who think a queen's power is ceremonial have never watched a queen's morning post. The empire runs on paper, and the paper runs through her hands."
+    },
+    {
+      label: "Chapter 3 of 6 · The Widow at the Desk",
+      title: "Absence, Administered by Letter",
+      text: "In <span class='fact'>1861</span> Albert dies, and the reign changes colour. She withdraws into deep mourning and avoids public appearances for years. The ceremonies go on without her; the desk does not. They call her the <span class='fact'>Grandmother of Europe</span> — her children and grandchildren marry into nearly every throne on the continent, a family network built by correspondence and maintained by a widow who is rarely seen and constantly read. Absence, it turns out, is also a form of presence, if your letters arrive everywhere your person does not."
+    },
+    {
+      label: "Chapter 4 of 6 · The Second Crown",
+      title: "Empress, by Signature",
+      text: "On <span class='fact'>1 May 1876</span> she takes the additional title of <span class='fact'>Empress of India</span>: the teenager who inherited a kingdom now holds an imperial crown as well, over lands she will never see — ruled, like everything else in her reign, from a desk, on paper, by signature. No new army. No new ceremony of conquest. Just the routine, extended over another subcontinent."
+    },
+    {
+      label: "Chapter 5 of 6 · Sixty Years",
+      title: "The Procession",
+      text: "On <span class='fact'>22 June 1897</span> London watches her <span class='fact'>Diamond Jubilee procession</span> — troops drawn from across the whole empire marching past a five-foot-tall old woman in black, sixty years after a frightened eighteen-year-old moved her own bed. The men who designed the Kensington System imagined a queen who would sign what was put in front of her. What they produced was a queen who <span class='fact'>read everything</span> put in front of her, every day, for sixty-three years."
+    },
+    {
+      label: "Chapter 6 of 6 · The Longest Run",
+      title: "Routine Outlasts Everyone",
+      text: "She dies on <span class='fact'>22 January 1901</span> at Osborne House, aged <span class='fact'>eighty-one</span>. Her reign has lasted <span class='fact'>sixty-three years and seven months</span> — the longest in British history until her great-great-granddaughter passes it. The childhood system built to make her manageable had one unintended gift: it trained her to sit still, to do the set task at the set hour, to be tireless. Draw your line early. Keep your own hours. Do the paperwork every single day. Longevity is a strategy, not an accident."
+    }
+  ];
+
+  var stage = document.getElementById('stage');
+  var scenes = stage.querySelectorAll('.scene');
+  var capCh = document.getElementById('capCh');
+  var capTitle = document.getElementById('capTitle');
+  var capText = document.getElementById('capText');
+  var bar = document.getElementById('bar');
+  var playBtn = document.getElementById('playBtn');
+  var timeline = document.getElementById('timeline');
+
+  var idx = 0, playing = true, speed = 1, timer = null, elapsed = 0;
+  var BASE = 11000; /* ms per chapter at 1x */
+
+  chapters.forEach(function(c, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to chapter ' + (i+1));
+    d.innerHTML = '<i></i><span>' + ['1837','1840','1861','1876','1897','1901'][i] + '</span>';
+    d.addEventListener('click', function(){ goTo(i); restart(); });
+    timeline.appendChild(d);
+  });
+  var dots = timeline.querySelectorAll('.dot');
+
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    capCh.textContent = chapters[idx].label;
+    capTitle.textContent = chapters[idx].title;
+    capText.innerHTML = chapters[idx].text;
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(chapters.length - 1, i)); elapsed = 0; render(); }
+  function tick(){
+    elapsed += 250;
+    var total = BASE / speed;
+    bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+    if (elapsed >= total){
+      if (idx < chapters.length - 1){ goTo(idx + 1); }
+      else { pause(); bar.style.width = '100%'; }
+    }
+  }
+  function start(){ if (!timer){ timer = setInterval(tick, 250); } }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){ playing = true; playBtn.innerHTML = '&#10073;&#10073; Pause'; start(); }
+  function pause(){ playing = false; playBtn.innerHTML = '&#9654; Play'; stop(); }
+  function restart(){ if (playing){ stop(); start(); } }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ goTo(idx - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ goTo(idx + 1); restart(); });
+  document.querySelectorAll('.speeds button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.speeds button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); speed = parseFloat(b.getAttribute('data-speed'));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ goTo(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft'){ goTo(idx - 1); restart(); }
+    if (e.key === ' '){ e.preventDefault(); playing ? pause() : play(); }
+  });
+
+  render(); start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nefertiti: Seen Is Not the Same as Remembered — A Visual Walkthrough</title>
+<style>
+  :root{
+    --bg:#fdf3f6; --panel:#fffafd; --ink:#33202b; --muted:#8a6d7c;
+    --gold:#c9962e; --gold-soft:#e9cf8f;
+    --purple:#7b3fa0; --purple-soft:#e3ccf2;
+    --pink:#d6336c; --pink-soft:#f7c9da;
+    --sea:#2e7d8c; --sea-soft:#a8d3da;
+    --line:#ecd9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1d1218; --panel:#291a22; --ink:#f5e8ee; --muted:#c2a5b4;
+      --gold:#e0aa3e; --gold-soft:#8a6a2a;
+      --purple:#b07fd4; --purple-soft:#4a2c5e;
+      --pink:#f06a97; --pink-soft:#5e2c3f;
+      --sea:#57b7c7; --sea-soft:#2c5560;
+      --line:#453040;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{max-width:100%; overflow-x:hidden;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+    line-height:1.55; padding:20px 14px 40px;
+  }
+  .wrap{max-width:760px; margin:0 auto;}
+  header{text-align:center; margin-bottom:18px;}
+  header .kicker{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:8px;
+  }
+  h1{font-size:clamp(24px,5.5vw,38px); line-height:1.2; font-weight:normal;}
+  h1 em{color:var(--pink); font-style:italic;}
+  header p{color:var(--muted); font-size:clamp(14px,3.5vw,16px); margin-top:8px;}
+  .player{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative; height:250px; overflow:hidden;
+    background:linear-gradient(180deg, var(--purple-soft) 0%, var(--panel) 80%);
+    border-bottom:1px solid var(--line);
+  }
+  .scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .6s ease;}
+  .scene.active{opacity:1; pointer-events:auto;}
+  .year{
+    position:absolute; top:14px; left:18px;
+    font-size:clamp(26px,6vw,40px); color:var(--purple); font-style:italic;
+  }
+  .sun{
+    position:absolute; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft) 0%, var(--gold) 70%);
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .ground{position:absolute; left:0; right:0; bottom:0; height:52px; background:var(--pink-soft); opacity:.6;}
+  .crown{position:absolute; font-size:44px; animation:bob 3s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  /* document / paper */
+  .paper{
+    position:absolute; width:130px; height:96px; background:var(--panel);
+    border:2px solid var(--gold); border-radius:6px; padding:12px;
+  }
+  .paper i{display:block; height:5px; background:var(--muted); opacity:.55; border-radius:2px; margin-bottom:7px;}
+  .paper i.faint{opacity:.25;}
+  .paper i.sig{width:55%; background:var(--purple); opacity:.9;}
+  /* the bust: tall crown, head, shoulders — pure CSS */
+  .bust{position:absolute; width:90px; text-align:center;}
+  .bust .hat{
+    width:40px; height:28px; background:var(--purple);
+    margin:0 auto; border-radius:6px 6px 0 0;
+  }
+  .bust .head{
+    width:44px; height:46px; border-radius:50% 50% 46% 46%;
+    background:var(--pink-soft); border:2px solid var(--gold);
+    margin:0 auto;
+  }
+  .bust .shoulders{
+    width:88px; height:28px; background:var(--purple-soft);
+    clip-path:polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+    margin:2px auto 0;
+  }
+  /* an empty pedestal, and the outline of what is missing */
+  .pedestal{
+    position:absolute; width:96px; height:32px; background:var(--purple-soft);
+    border:2px solid var(--purple); border-radius:4px;
+  }
+  .ghost{
+    position:absolute; width:58px; height:58px;
+    border:2px dashed var(--muted); border-radius:29px 29px 8px 8px; opacity:.6;
+  }
+  /* ---------- caption ---------- */
+  .caption{padding:20px 22px 8px; min-height:158px;}
+  .caption .ch{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:6px;
+  }
+  .caption h2{font-size:clamp(19px,4.5vw,24px); font-weight:normal; margin-bottom:8px;}
+  .caption p{font-size:clamp(15px,3.8vw,17px); color:var(--ink);}
+  .caption p .fact{border-bottom:2px solid var(--gold);}
+  /* ---------- controls ---------- */
+  .progress{height:6px; background:var(--line); margin:14px 22px 0; border-radius:3px; overflow:hidden;}
+  .progress i{display:block; height:100%; width:0%; background:var(--gold); transition:width .3s linear;}
+  .controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:14px 22px 20px;
+  }
+  button{
+    font-family:Verdana,sans-serif; font-size:13px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:20px; padding:8px 16px;
+  }
+  button:hover{border-color:var(--gold);}
+  button.primary{background:var(--purple); border-color:var(--purple); color:#fff; min-width:96px;}
+  .speeds{margin-left:auto; display:flex; gap:6px;}
+  .speeds button.on{background:var(--purple); color:#fff; border-color:var(--purple);}
+  /* ---------- timeline ---------- */
+  .timeline{display:flex; justify-content:space-between; margin:20px 4px 4px; position:relative;}
+  .timeline::before{
+    content:''; position:absolute; top:9px; left:4%; right:4%; height:2px; background:var(--line);
+  }
+  .dot{
+    position:relative; z-index:1; text-align:center; width:16.6%;
+    background:none; border:none; padding:0; cursor:pointer;
+  }
+  .dot i{
+    display:block; width:18px; height:18px; margin:0 auto 6px; border-radius:50%;
+    background:var(--panel); border:3px solid var(--line); transition:all .3s;
+  }
+  .dot.on i{background:var(--gold); border-color:var(--gold); transform:scale(1.25);}
+  .dot span{font-family:Verdana,sans-serif; font-size:10px; color:var(--muted); display:block;}
+  .dot.on span{color:var(--gold); font-weight:bold;}
+  /* ---------- sources ---------- */
+  .sources{
+    margin-top:26px; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:18px 22px;
+    font-size:14px; color:var(--muted);
+  }
+  .sources h3{
+    font-family:Verdana,sans-serif; font-size:11px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--purple); margin-bottom:10px;
+  }
+  .sources li{margin:0 0 8px 18px;}
+  .sources a{color:var(--purple); word-break:break-all;}
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px; margin-top:22px;
+    font-family:Verdana,sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokobubu · Visual Learning Trial 10</div>
+    <h1>Nefertiti: <em>Seen Is Not the Same as Remembered</em></h1>
+    <p>The most recognised face of ancient Egypt — and a record that lost her deeds and kept her cheekbones. Six chapters on visibility, told honestly, uncertainties included.</p>
+  </header>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 : c. 1370 BC -->
+      <div class="scene" data-scene="0">
+        <div class="year">c. 1370 BC</div>
+        <div class="paper" style="left:20%; bottom:34px;"><i class="faint"></i><i class="faint"></i><i class="faint"></i></div>
+        <div class="sun" style="top:126px; right:16%; width:40px; height:40px;"></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 2 : c. 1353 BC -->
+      <div class="scene" data-scene="1">
+        <div class="year">c. 1353 BC</div>
+        <div class="crown" style="left:22%; bottom:72px; font-size:44px;">&#128081;</div>
+        <div class="sun" style="top:118px; right:15%; width:56px; height:56px;"></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 3 : c. 1345 BC -->
+      <div class="scene" data-scene="2">
+        <div class="year">c. 1345 BC</div>
+        <div class="bust" style="left:50%; margin-left:-45px; bottom:24px;">
+          <div class="hat"></div><div class="head"></div><div class="shoulders"></div>
+        </div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 4 : Year 12 / 16 -->
+      <div class="scene" data-scene="3">
+        <div class="year">Year 12 &middot; 16</div>
+        <div class="paper" style="left:15%; bottom:34px;"><i></i><i></i><i class="faint"></i></div>
+        <div class="paper" style="right:15%; bottom:34px;"><i></i><i></i><i class="sig"></i></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 5 : c. 1336 BC -->
+      <div class="scene" data-scene="4">
+        <div class="year">c. 1336 BC</div>
+        <div class="ghost" style="left:50%; margin-left:-29px; bottom:76px;"></div>
+        <div class="pedestal" style="left:50%; margin-left:-48px; bottom:40px;"></div>
+        <div class="ground"></div>
+      </div>
+      <!-- Scene 6 : 1912 -->
+      <div class="scene" data-scene="5">
+        <div class="year">1912</div>
+        <div class="bust" style="left:22%; bottom:24px;">
+          <div class="hat"></div><div class="head"></div><div class="shoulders"></div>
+        </div>
+        <div class="sun" style="top:120px; right:14%;"></div>
+        <div class="ground"></div>
+      </div>
+    </div>
+
+    <div class="caption">
+      <div class="ch" id="capCh"></div>
+      <h2 id="capTitle"></h2>
+      <p id="capText"></p>
+    </div>
+
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="controls">
+      <button id="prevBtn" aria-label="Previous chapter">&#9664; Prev</button>
+      <button id="playBtn" class="primary">&#10073;&#10073; Pause</button>
+      <button id="nextBtn" aria-label="Next chapter">Next &#9654;</button>
+      <div class="speeds">
+        <button data-speed="1" class="on">1&times;</button>
+        <button data-speed="1.5">1.5&times;</button>
+        <button data-speed="2">2&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sources">
+    <h3>Sources — every fact on screen comes from these</h3>
+    <ul>
+      <li>Encyclopaedia Britannica, &ldquo;Nefertiti&rdquo; — wife of Akhenaten (reigned c. 1353&ndash;36 BC), prominent role in the Aten cult, vanished soon after the 12th regnal year, body never found, bust discovered at Amarna in 1912. <a href="https://britannica.com/biography/Nefertiti">britannica.com/biography/Nefertiti</a></li>
+      <li>Wikipedia, &ldquo;Nefertiti Bust&rdquo; — crafted 1345 BC by Thutmose, discovered 6 December 1912, now in the Neues Museum, Berlin; notes the year-16 inscription naming her Great Royal Wife. <a href="https://en.wikipedia.org/wiki/The_bust_of_Nefertiti">en.wikipedia.org/wiki/The_bust_of_Nefertiti</a></li>
+    </ul>
+    <p style="margin-top:10px;">Story text adapted from Hokobubu&rsquo;s verified master article &ldquo;Nefertiti — The Queen Who Vanished.&rdquo; Her birth year is an estimate and her disappearance is disputed between the sources; both are shown as such on screen, and the theory that she ruled under another name is labelled a theory.</p>
+  </div>
+
+  <footer>Hokobubu · The Eternal Crown — queens and great lives, told as stories.</footer>
+</div>
+
+<script>
+(function(){
+  var chapters = [
+    {
+      label: "Chapter 1 of 6 · The Missing Paperwork",
+      title: "She Enters History at Her Marriage",
+      text: "Let us be honest about the evidence, because with her, honesty is most of the story. Even her birth year is an <span class='fact'>estimate</span>: around <span class='fact'>1370 BC</span> is the conventional guess, nothing more, and her parentage is simply <span class='fact'>unrecorded</span>. She enters history the way too many women do — not at her birth, but at her marriage, already formed, already important, with no paperwork for everything that made her."
+    },
+    {
+      label: "Chapter 2 of 6 · Amarna",
+      title: "Beside the Throne, Not Behind It",
+      text: "Her husband <span class='fact'>Akhenaten</span> rules from about <span class='fact'>1353 to 1336 BC</span>, and she is his <span class='fact'>Great Royal Wife</span>. Together they try to change everything: one god instead of many — the sun god <span class='fact'>Aten</span>, raised above the old pantheon — a new capital built from nothing at <span class='fact'>Amarna</span>, and art that shows a royal family eating, playing, holding their children. In the carvings she is not at the margin of the scene. She is in the ceremonies, in the decisions, in the frame."
+    },
+    {
+      label: "Chapter 3 of 6 · The Workshop",
+      title: "A Working Model, Not an Icon",
+      text: "The famous bust is made around <span class='fact'>1345 BC</span>, in the workshop of the sculptor <span class='fact'>Thutmose</span> at Amarna: painted limestone, a working piece from a sculptor's studio, never meant to be an icon in a museum three thousand years later. Remember what it is — studio equipment. Because what survives of her will not be her tomb, or a state monument listing her deeds. It will be this: an object nobody thought worth erasing."
+    },
+    {
+      label: "Chapter 4 of 6 · The Contradiction",
+      title: "Two Records, Both Standing",
+      text: "Then, around the <span class='fact'>twelfth year</span> of his reign, her name stops. Britannica says she <span class='fact'>vanished from the record</span> soon after the twelfth year. But a quarry inscription dated to the <span class='fact'>sixteenth year</span> still names her as <span class='fact'>Great Royal Wife</span> — which means that in year sixteen she was alive, and still held her title. Both things are in the record. Nobody gets to pick one and call the question settled."
+    },
+    {
+      label: "Chapter 5 of 6 · The Silence",
+      title: "No Tomb, No Body, No Ending",
+      text: "No tomb has been found. No body has been identified for certain. There is <span class='fact'>no record of her death</span>, and no evidence she was buried in the royal tomb at Amarna. Some scholars think she <span class='fact'>ruled on after Akhenaten under another name</span>. That is a theory, not a fact — and the honest part is this: we do not know. The official record of her reign simply stops, mid-sentence."
+    },
+    {
+      label: "Chapter 6 of 6 · Berlin",
+      title: "The Record Kept Her Face",
+      text: "On <span class='fact'>6 December 1912</span>, a German mission led by <span class='fact'>Ludwig Borchardt</span> digs the bust out of the ruins of Amarna. In the <span class='fact'>1920s</span> it goes on display in Berlin, and the face goes around the world — copied, painted, worn, printed, until a workshop model from a dead city becomes the <span class='fact'>most recognised face of ancient Egypt</span>. The record lost her deeds and kept her cheekbones. Being seen is not the same as being remembered for what you did. So write your own record — minutes, letters, signatures, dates — while you still can."
+    }
+  ];
+
+  var stage = document.getElementById('stage');
+  var scenes = stage.querySelectorAll('.scene');
+  var capCh = document.getElementById('capCh');
+  var capTitle = document.getElementById('capTitle');
+  var capText = document.getElementById('capText');
+  var bar = document.getElementById('bar');
+  var playBtn = document.getElementById('playBtn');
+  var timeline = document.getElementById('timeline');
+
+  var idx = 0, playing = true, speed = 1, timer = null, elapsed = 0;
+  var BASE = 11000; /* ms per chapter at 1x */
+
+  chapters.forEach(function(c, i){
+    var d = document.createElement('button');
+    d.className = 'dot'; d.setAttribute('aria-label', 'Go to chapter ' + (i+1));
+    d.innerHTML = '<i></i><span>' + ['c.1370 BC','c.1353 BC','c.1345 BC','Yr 12/16','1336 BC','1912'][i] + '</span>';
+    d.addEventListener('click', function(){ goTo(i); restart(); });
+    timeline.appendChild(d);
+  });
+  var dots = timeline.querySelectorAll('.dot');
+
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    capCh.textContent = chapters[idx].label;
+    capTitle.textContent = chapters[idx].title;
+    capText.innerHTML = chapters[idx].text;
+  }
+  function goTo(i){ idx = Math.max(0, Math.min(chapters.length - 1, i)); elapsed = 0; render(); }
+  function tick(){
+    elapsed += 250;
+    var total = BASE / speed;
+    bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+    if (elapsed >= total){
+      if (idx < chapters.length - 1){ goTo(idx + 1); }
+      else { pause(); bar.style.width = '100%'; }
+    }
+  }
+  function start(){ if (!timer){ timer = setInterval(tick, 250); } }
+  function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+  function play(){ playing = true; playBtn.innerHTML = '&#10073;&#10073; Pause'; start(); }
+  function pause(){ playing = false; playBtn.innerHTML = '&#9654; Play'; stop(); }
+  function restart(){ if (playing){ stop(); start(); } }
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ goTo(idx - 1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ goTo(idx + 1); restart(); });
+  document.querySelectorAll('.speeds button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.speeds button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); speed = parseFloat(b.getAttribute('data-speed'));
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ goTo(idx + 1); restart(); }
+    if (e.key === 'ArrowLeft'){ goTo(idx - 1); restart(); }
+    if (e.key === ' '){ e.preventDefault(); playing ? pause() : play(); }
+  });
+
+  render(); start();
+})();
+</script>
+</body>
+</html>
